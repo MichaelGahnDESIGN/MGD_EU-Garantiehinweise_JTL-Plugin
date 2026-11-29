@@ -48,7 +48,7 @@ So geht es in drei Schritten:
 3. Shop- und Template-Cache leeren.
 4. Produktseite, Warenkorb und letzten Checkout-Schritt in beiden Sprachen prüfen.
 
-## Die Reiter **Übersicht** und **Weitere Plugins** (ab Version 2.2.0)
+## Die Reiter **Übersicht** und **Weitere Plugins** (ab Version 1.6.0)
 
 Seit Version `1.6.0` hat das Plugin den gemeinsamen MGD-Baukasten. Er ersetzt den alten Reiter **Updates**. Du findest alles im JTL-Backend unter **Plugins**, dann dieses Plugin.
 
@@ -91,7 +91,7 @@ Wichtig zu wissen:
 
 Du musst nichts tun. Beim ersten Öffnen holt das Plugin die alten Daten (Schalter und Update-Zustand) aus `templates_c/mgd-update/eu-garantiehinweise` in den neuen Ordner. Die alten Dateien bekommen die Endung `.migrated` und werden nicht gelöscht. Deine Einstellungen und deine Installations-ID bleiben so erhalten.
 
-## Installation melden (ab Version 2.2.0)
+## Installation melden (ab Version 1.5.0)
 
 Das Plugin sagt theme.michael-gahn.de kurz Bescheid, dass es in deinem Shop läuft.
 
