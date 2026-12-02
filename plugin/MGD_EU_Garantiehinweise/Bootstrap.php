@@ -28,6 +28,8 @@ final class Bootstrap extends Bootstrapper
     public function boot(Dispatcher $dispatcher): void
     {
         parent::boot($dispatcher);
+        // Konto verbinden: Domain-Prüfung /?mgd_verify=… beantworten (Baukasten 1.20)
+        Setup::answerVerify();
         $this->registerPluginAutoloader();
 
         // Baukasten Meldung: max 1x am Tag, nur im Admin (nicht Besucher, nicht Wawi, nicht CLI)
