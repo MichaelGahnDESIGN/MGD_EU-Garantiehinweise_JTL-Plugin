@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unveröffentlicht]
+
+- Farben: GARAN-Fenster in Schwarz, Weiß, Rot. Grün bleibt nur bei den Hinweistafeln.
+- Das Portlet steht im OnPage Composer jetzt in der Gruppe „MGD Tools“.
+
 ## [2.5.5] - 2026-12-03
 
 - Fehler behoben: Artikelseiten liefen mit dem Plugin auf einen Serverfehler (500). Dazu ein Sicherheitsnetz, damit ein Fehler im Hinweis nie mehr die Shopseite stoppt.

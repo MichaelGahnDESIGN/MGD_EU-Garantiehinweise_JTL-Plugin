@@ -14,7 +14,7 @@
             <Portlet>
                 <Title>EU-Garantiehinweise</Title>
                 <Class>EUGarantiehinweise</Class>
-                <Group>content</Group>
+                <Group>MGD Tools</Group>
                 <Active>1</Active>
             </Portlet>
         </Portlets>

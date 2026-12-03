@@ -12,3 +12,8 @@ assert(str_contains($klasse, 'normalizeInternalPath'));
 assert(str_contains($klasse, "str_starts_with(\$path, '//')"));
 assert(str_contains($template, '$instance->safeLinkUrl'));
 assert(!str_contains($template, "href=\"{\$instance->getProperty('link-url')"));
+
+// Portlet Gruppe + keine alten Grüntöne im GARAN Teil
+assert(str_contains((string) file_get_contents(dirname(__DIR__) . '/plugin/MGD_EU_Garantiehinweise/info.xml'), '<Group>MGD Tools</Group>'));
+$css = (string) file_get_contents(dirname(__DIR__) . '/plugin/MGD_EU_Garantiehinweise/frontend/css/frontend.css');
+assert(preg_match('/^\.mgd-garan[^\n]*(#236b3a|#1e2922|#d9e2dc)/m', $css) === 0);
