@@ -2,7 +2,7 @@
 
 ## [2.5.6] - 2026-12-03
 
-- Neuer Baukasten 1.22 (neue Karten und Farben, hell und dunkel).
+- Neuer Baukasten 1.22.1: einheitlicher Seitenrahmen, Farben in Schwarz, Weiß, Grau und Rot, neue Lizenzkarte.
 - Farben: GARAN-Fenster in Schwarz, Weiß, Rot. Grün bleibt nur bei den Hinweistafeln.
 - Das Portlet steht im OnPage Composer jetzt in der Gruppe „MGD Tools“.
 
