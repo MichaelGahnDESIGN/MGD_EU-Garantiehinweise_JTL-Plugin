@@ -17,7 +17,8 @@ final class TestAssetSelection
         $this->length = $length;
     }
 
-    public function first(): self
+    // wie echtes phpQuery: eq() gibt es, first() nicht
+    public function eq(int $index): self
     {
         return $this;
     }

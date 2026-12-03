@@ -14,7 +14,7 @@ final class AssetPlacementService
     public function place(object $document, string $cssUrl, string $javascriptUrl): void
     {
         if ($document->find('#mgd-eu-guarantee-styles')->length === 0) {
-            $head = $document->find('head')->first();
+            $head = $document->find('head')->eq(0);
             if ($head->length > 0) {
                 $head->append(sprintf(
                     '<link id="mgd-eu-guarantee-styles" rel="stylesheet" href="%s">',
@@ -24,7 +24,7 @@ final class AssetPlacementService
         }
 
         if ($document->find('#mgd-eu-guarantee-dialog-script')->length === 0) {
-            $body = $document->find('body')->first();
+            $body = $document->find('body')->eq(0);
             if ($body->length > 0) {
                 $body->append(sprintf(
                     '<script id="mgd-eu-guarantee-dialog-script" src="%s" defer></script>',

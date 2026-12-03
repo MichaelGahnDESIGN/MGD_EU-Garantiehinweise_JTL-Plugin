@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-$version = '2.1.1';
+$version = (string) simplexml_load_file(dirname(__DIR__) . '/plugin/MGD_EU_Garantiehinweise/info.xml')->Version; // aus info.xml statt fest
 $wurzel = dirname(__DIR__);
 $archiv = $wurzel . '/dist/MGD_EU-Garantiehinweise_JTL-Plugin-' . $version . '.zip';
 

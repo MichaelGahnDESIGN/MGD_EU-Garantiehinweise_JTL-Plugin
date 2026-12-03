@@ -11,11 +11,11 @@ final class DocumentPlacementService
             $this->placeLegalNotice($document, $legalNotice);
         }
         if ($garanLabel !== '' && $document->find('.mgd-garan')->length === 0) {
-            $gallery = $document->find('#image_wrapper')->first();
+            $gallery = $document->find('#image_wrapper')->eq(0);
             if ($gallery->length > 0) {
                 $gallery->after($garanLabel);
             } else {
-                $document->find('#add-to-cart')->first()->before($garanLabel);
+                $document->find('#add-to-cart')->eq(0)->before($garanLabel);
             }
         }
     }
@@ -23,13 +23,13 @@ final class DocumentPlacementService
     private function placeLegalNotice(object $document, string $html): void
     {
         foreach (['#complete-order-button', '#cart-checkout-btn'] as $selector) {
-            $target = $document->find($selector)->first();
+            $target = $document->find($selector)->eq(0);
             if ($target->length > 0) {
                 $target->before($html);
                 return;
             }
         }
-        $buyBox = $document->find('#add-to-cart')->first();
+        $buyBox = $document->find('#add-to-cart')->eq(0);
         if ($buyBox->length > 0) {
             $buyBox->after($html);
         }

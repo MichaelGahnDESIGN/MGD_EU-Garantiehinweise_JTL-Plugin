@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.5.5] - 2026-12-03
+
+- Fehler behoben: Artikelseiten liefen mit dem Plugin auf einen Serverfehler (500). Dazu ein Sicherheitsnetz, damit ein Fehler im Hinweis nie mehr die Shopseite stoppt.
+
 ## [2.5.3] - 2026-12-03
 
 - Dunkel-Modus: Fokusrahmen im Katalog gut sichtbar (Baukasten 1.21.6).

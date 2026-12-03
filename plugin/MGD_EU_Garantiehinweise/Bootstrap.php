@@ -37,63 +37,87 @@ final class Bootstrap extends Bootstrapper
             $this->kit()?->ping();
         }
 
+        // Sicherheitsnetz: Fehler im Hinweis darf nie die Shopseite kippen (500er in 2.5.4)
         $dispatcher->hookInto(\HOOK_SMARTY_OUTPUTFILTER, function (array $args): void {
-            $document = $args['document'] ?? null;
-            $smarty = $args['smarty'] ?? null;
-            if (!is_object($document) || !is_object($smarty)) {
-                return;
+            try {
+                $this->placeFrontend($args);
+            } catch (\Throwable $e) {
+                $this->logFailure($e);
             }
+        }, 20);
+    }
 
-            $context = $this->detectContext($document);
-            if ($context === null) {
-                return;
-            }
+    // Hinweis + GARAN-Label ins fertige Dokument
+    private function placeFrontend(array $args): void
+    {
+        $document = $args['document'] ?? null;
+        $smarty = $args['smarty'] ?? null;
+        if (!is_object($document) || !is_object($smarty)) {
+            return;
+        }
 
-            $language = (new LanguageService('de'))->resolve(Shop::getLanguageCode());
-            $baseUrl = $this->getPlugin()->getPaths()->getBaseURL();
-            (new AssetPlacementService())->place(
-                $document,
-                $baseUrl . 'frontend/css/frontend.css',
-                $baseUrl . 'frontend/js/dialog.js'
-            );
+        $context = $this->detectContext($document);
+        if ($context === null) {
+            return;
+        }
 
-            $assetDirectory = __DIR__ . '/assets/eu';
-            $integrity = new AssetIntegrityService($assetDirectory);
-            $noticePath = $language . '/legal-guarantee-notice.svg';
-            if (!$integrity->isValid($noticePath)) {
-                return;
-            }
-            $renderer = new HtmlRenderer();
-            $notice = $renderer->legalNotice(
-                $language,
-                $baseUrl . 'assets/eu/' . $noticePath,
-                $context
-            );
-            $garan = '';
+        $language = (new LanguageService('de'))->resolve(Shop::getLanguageCode());
+        $baseUrl = $this->getPlugin()->getPaths()->getBaseURL();
+        (new AssetPlacementService())->place(
+            $document,
+            $baseUrl . 'frontend/css/frontend.css',
+            $baseUrl . 'frontend/js/dialog.js'
+        );
 
-            if ($context === 'product') {
-                $article = $smarty->getTemplateVars('Artikel');
-                if (is_object($article) || is_array($article)) {
-                    $result = (new GaranEligibilityService())->evaluate(
-                        (new GaranAttributeReader())->read($article)
+        $assetDirectory = __DIR__ . '/assets/eu';
+        $integrity = new AssetIntegrityService($assetDirectory);
+        $noticePath = $language . '/legal-guarantee-notice.svg';
+        if (!$integrity->isValid($noticePath)) {
+            return;
+        }
+        $renderer = new HtmlRenderer();
+        $notice = $renderer->legalNotice(
+            $language,
+            $baseUrl . 'assets/eu/' . $noticePath,
+            $context
+        );
+        $garan = '';
+
+        if ($context === 'product') {
+            $article = $smarty->getTemplateVars('Artikel');
+            if (is_object($article) || is_array($article)) {
+                $result = (new GaranEligibilityService())->evaluate(
+                    (new GaranAttributeReader())->read($article)
+                );
+                if (
+                    $result->isEligible()
+                    && $integrity->isValid('garan/garan-label-nested-display.svg')
+                    && $integrity->isValid('garan/garan-label-colour.svg')
+                ) {
+                    $garan = $renderer->garanLabel(
+                        $language,
+                        $baseUrl . 'assets/eu/garan/garan-label-nested-display.svg',
+                        $baseUrl . 'assets/eu/garan/garan-label-colour.svg',
+                        $result
                     );
-                    if (
-                        $result->isEligible()
-                        && $integrity->isValid('garan/garan-label-nested-display.svg')
-                        && $integrity->isValid('garan/garan-label-colour.svg')
-                    ) {
-                        $garan = $renderer->garanLabel(
-                            $language,
-                            $baseUrl . 'assets/eu/garan/garan-label-nested-display.svg',
-                            $baseUrl . 'assets/eu/garan/garan-label-colour.svg',
-                            $result
-                        );
-                    }
                 }
             }
+        }
 
-            (new DocumentPlacementService())->place($document, $notice, $garan);
-        }, 20);
+        (new DocumentPlacementService())->place($document, $notice, $garan);
+    }
+
+    // Eintrag ins JTL Systemlog, darf selbst nie was kippen
+    private function logFailure(\Throwable $e): void
+    {
+        try {
+            Shop::Container()->getLogService()->warning(
+                'MGD_EU_Garantiehinweise: ' . get_class($e) . ' in ' . basename($e->getFile()) . ':' . $e->getLine()
+                . ' - ' . mb_substr($e->getMessage(), 0, 300, 'UTF-8')
+            );
+        } catch (\Throwable) {
+            // kein Log möglich, egal
+        }
     }
 
     public function installed()
