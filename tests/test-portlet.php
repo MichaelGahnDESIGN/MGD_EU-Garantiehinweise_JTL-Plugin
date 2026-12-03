@@ -17,3 +17,9 @@ assert(!str_contains($template, "href=\"{\$instance->getProperty('link-url')"));
 assert(str_contains((string) file_get_contents(dirname(__DIR__) . '/plugin/MGD_EU_Garantiehinweise/info.xml'), '<Group>MGD Tools</Group>'));
 $css = (string) file_get_contents(dirname(__DIR__) . '/plugin/MGD_EU_Garantiehinweise/frontend/css/frontend.css');
 assert(preg_match('/^\.mgd-garan[^\n]*(#236b3a|#1e2922|#d9e2dc)/m', $css) === 0);
+
+// Signaturen gegen JTL Eltern prüfen (2.5.6 > Fatal bei initInstance)
+$ausgabe = [];
+$code = 1;
+exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__DIR__ . '/stubs/portlet-laden.php') . ' 2>&1', $ausgabe, $code);
+assert($code === 0 && implode('', $ausgabe) === 'GELADEN', implode("\n", $ausgabe));

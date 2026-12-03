@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.5.7] - 2026-12-03
+
+- Fehler behoben: Das Portlet im OnPage Composer löste einen Serverfehler (500) aus.
+
 ## [2.5.6] - 2026-12-03
 
 - Neuer Baukasten 1.22.1: einheitlicher Seitenrahmen, Farben in Schwarz, Weiß, Grau und Rot, neue Lizenzkarte.

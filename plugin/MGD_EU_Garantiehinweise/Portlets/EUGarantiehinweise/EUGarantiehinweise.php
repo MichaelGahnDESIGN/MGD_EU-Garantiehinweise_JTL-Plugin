@@ -15,7 +15,8 @@ final class EUGarantiehinweise extends Portlet
      * Stellt dem Template ausschließlich ein internes, geprüftes Shop-Ziel bereit.
      * Protokoll-relative und ausführbare URLs werden bewusst verworfen.
      */
-    public function initInstance(PortletInstance $instance): void
+    // Signatur wie JTL, sonst Fatal im OPC
+    public function initInstance(PortletInstance $instance, bool $isFrontend = true): void
     {
         $instance->safeLinkUrl = $this->normalizeInternalPath(
             (string)$instance->getProperty('link-url')
