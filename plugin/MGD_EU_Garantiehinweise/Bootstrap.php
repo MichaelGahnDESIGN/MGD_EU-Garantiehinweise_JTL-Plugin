@@ -84,14 +84,20 @@ final class Bootstrap extends Bootstrapper
             $context
         );
         $garan = '';
-        if ($context === 'product') {
-            $article = $smarty->getTemplateVars('Artikel');
-            if (is_object($article) || is_array($article)) {
-                $garan = $this->garanFor([$article], $integrity, $assetDirectory, $language, false);
+        // Fehler beim GARAN darf den Pflichthinweis nicht mitreissen
+        try {
+            if ($context === 'product') {
+                $article = $smarty->getTemplateVars('Artikel');
+                if (is_object($article) || is_array($article)) {
+                    $garan = $this->garanFor([$article], $integrity, $assetDirectory, $language, false);
+                }
+            } elseif ($context === 'checkout') {
+                // GARAN auch vor dem Bestellbutton
+                $garan = $this->garanFor($this->cartArticles(), $integrity, $assetDirectory, $language, true);
             }
-        } elseif ($context === 'checkout') {
-            // GARAN auch vor dem Bestellbutton
-            $garan = $this->garanFor($this->cartArticles(), $integrity, $assetDirectory, $language, true);
+        } catch (\Throwable $e) {
+            $this->logFailure($e);
+            $garan = '';
         }
 
         (new DocumentPlacementService())->place($document, $notice, $garan);
