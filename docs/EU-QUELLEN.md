@@ -16,4 +16,4 @@ Abrufdatum der eingebundenen Dateien: **12. August 2026**.
 - GARAN-Auslöser: offizielle Variante `nested display` für die kompakte Darstellung am Produkt.
 - GARAN-Detailansicht: offizielle farbige vollständige SVG-Datei.
 
-Das Plugin verändert weder Farben noch Seitenverhältnis oder Inhalt. Wenn eine Prüfsumme abweicht, wird die betroffene Grafik nicht ausgegeben und im Systemstatus als fehlerhaft gemeldet.
+Das Plugin verändert weder Farben noch Seitenverhältnis. Beim Seitenaufbau schreibt es nur Jahre, Marke und Modell in die freien Felder des GARAN-Labels; die Dateien auf dem Server bleiben unverändert. Abweichung vom Leitfaden: Schrift Arial statt Inter. Wenn eine Prüfsumme abweicht, wird die betroffene Grafik nicht ausgegeben und im Systemstatus als fehlerhaft gemeldet.

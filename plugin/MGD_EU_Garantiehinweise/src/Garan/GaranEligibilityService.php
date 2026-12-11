@@ -26,14 +26,24 @@ final class GaranEligibilityService
         if ($active !== '1') {
             $errors[] = 'inactive';
         }
-        if (!is_numeric($duration) || (float)$duration <= 2.0) {
+        // Wawi: 2,5 und 2.5 ok, sonst nur ganze Jahre
+        $years = preg_match('/^\d{1,2}([.,][05]0*)?$/', $duration) === 1
+            ? (float)str_replace(',', '.', $duration)
+            : 0.0;
+        if ($years <= 2.0) {
             $errors[] = 'duration_invalid';
+        } elseif (!GaranLabelFiller::yearsFit($years)) {
+            $errors[] = 'duration_too_wide';
         }
         if ($brand === '') {
             $errors[] = 'brand_missing';
+        } elseif (!GaranLabelFiller::nameFits($brand)) {
+            $errors[] = 'brand_too_long';
         }
         if ($model === '') {
             $errors[] = 'model_missing';
+        } elseif (!GaranLabelFiller::nameFits($model)) {
+            $errors[] = 'model_too_long';
         }
 
         $validator = $this->urlValidator ?? new ExternalUrlValidator();
@@ -42,7 +52,7 @@ final class GaranEligibilityService
         }
 
         return new GaranEligibilityResult($errors === [], $errors, [
-            'duration' => is_numeric($duration) ? (float)$duration : 0.0,
+            'duration' => $years,
             'brand' => $brand,
             'model' => $model,
             'terms_url' => $url,

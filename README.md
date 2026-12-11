@@ -109,10 +109,17 @@ Das GARAN-Label wird nur ausgegeben, wenn alle Funktionsattribute gültig sind:
 | Funktionsattribut | Erwarteter Wert |
 |---|---|
 | `mgd_garan_aktiv` | exakt `1` |
-| `mgd_garan_jahre` | Zahl größer als `2` |
-| `mgd_garan_marke` | nicht leer |
-| `mgd_garan_modell` | nicht leer |
+| `mgd_garan_jahre` | ganze oder halbe Jahre, größer als `2` (zum Beispiel `3` oder `2,5`) |
+| `mgd_garan_marke` | nicht leer, kurz (etwa 24 Zeichen) |
+| `mgd_garan_modell` | nicht leer, kurz (etwa 24 Zeichen) |
 | `mgd_garan_bedingungen_url` | absolute HTTPS-Adresse |
+
+Das Label erscheint auf der Produktseite und in der Bestellübersicht direkt vor dem Bestellknopf. Jahre, Marke und Modell stehen direkt in der Grafik. Ist ein Name zu lang für das Feld, erscheint kein Label. Dann den Namen kürzen.
+
+Gut zu wissen:
+
+- Der EU-Leitfaden nennt für diese Felder die Schrift **Inter**. Das Plugin verwendet **Arial**.
+- Das Label steht noch **nicht** in der Bestellbestätigung per E-Mail.
 
 Fehlerhafte oder unvollständige Daten führen bewusst dazu, dass kein GARAN-Label erscheint. Zugangsdaten in URLs werden abgewiesen.
 

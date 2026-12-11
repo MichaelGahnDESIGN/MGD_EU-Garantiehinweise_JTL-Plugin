@@ -11,8 +11,12 @@ final class DocumentPlacementService
             $this->placeLegalNotice($document, $legalNotice);
         }
         if ($garanLabel !== '' && $document->find('.mgd-garan')->length === 0) {
+            // Checkout: direkt vor den Bestellbutton
+            $order = $document->find('#complete-order-button')->eq(0);
             $gallery = $document->find('#image_wrapper')->eq(0);
-            if ($gallery->length > 0) {
+            if ($order->length > 0) {
+                $order->before($garanLabel);
+            } elseif ($gallery->length > 0) {
                 $gallery->after($garanLabel);
             } else {
                 $document->find('#add-to-cart')->eq(0)->before($garanLabel);

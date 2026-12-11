@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.6.0] - 2026-12-11
+
+- GARAN-Label: Jahre, Marke und Modell stehen jetzt in der Grafik (vorher „XX“ und Platzhalter). Schrift in diesen Feldern: Arial.
+- GARAN-Label erscheint auch in der Bestellübersicht direkt vor dem Bestellknopf, mit Produktname.
+- Nur noch ganze oder halbe Jahre. „2,5“ aus der Wawi wird erkannt.
+- Links zu „Your Europe“ beim Gewährleistungshinweis und im GARAN-Fenster.
+- Der Schließen-Knopf im GARAN-Fenster kann kein Formular mehr abschicken.
+
 ## [2.5.7] - 2026-12-03
 
 - Fehler behoben: Das Portlet im OnPage Composer löste einen Serverfehler (500) aus.

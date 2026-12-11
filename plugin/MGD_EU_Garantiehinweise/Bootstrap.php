@@ -4,6 +4,7 @@ namespace Plugin\MGD_EU_Garantiehinweise;
 
 use JTL\Events\Dispatcher;
 use JTL\Plugin\Bootstrapper;
+use JTL\Session\Frontend;
 use JTL\Shop;
 use JTL\Smarty\JTLSmarty;
 use Plugin\MGD_EU_Garantiehinweise\Admin\KitBridge;
@@ -13,6 +14,7 @@ use Plugin\MGD_EU_Garantiehinweise\Frontend\DocumentPlacementService;
 use Plugin\MGD_EU_Garantiehinweise\Frontend\HtmlRenderer;
 use Plugin\MGD_EU_Garantiehinweise\Garan\GaranAttributeReader;
 use Plugin\MGD_EU_Garantiehinweise\Garan\GaranEligibilityService;
+use Plugin\MGD_EU_Garantiehinweise\Garan\GaranLabelFiller;
 use Plugin\MGD_EU_Garantiehinweise\Kit\Platform\Jtl\JtlKit;
 use Plugin\MGD_EU_Garantiehinweise\Kit\Platform\Jtl\Setup;
 use Plugin\MGD_EU_Garantiehinweise\Language\LanguageService;
@@ -82,29 +84,80 @@ final class Bootstrap extends Bootstrapper
             $context
         );
         $garan = '';
-
         if ($context === 'product') {
             $article = $smarty->getTemplateVars('Artikel');
             if (is_object($article) || is_array($article)) {
-                $result = (new GaranEligibilityService())->evaluate(
-                    (new GaranAttributeReader())->read($article)
-                );
-                if (
-                    $result->isEligible()
-                    && $integrity->isValid('garan/garan-label-nested-display.svg')
-                    && $integrity->isValid('garan/garan-label-colour.svg')
-                ) {
-                    $garan = $renderer->garanLabel(
-                        $language,
-                        $baseUrl . 'assets/eu/garan/garan-label-nested-display.svg',
-                        $baseUrl . 'assets/eu/garan/garan-label-colour.svg',
-                        $result
-                    );
-                }
+                $garan = $this->garanFor([$article], $integrity, $assetDirectory, $language, false);
             }
+        } elseif ($context === 'checkout') {
+            // GARAN auch vor dem Bestellbutton
+            $garan = $this->garanFor($this->cartArticles(), $integrity, $assetDirectory, $language, true);
         }
 
         (new DocumentPlacementService())->place($document, $notice, $garan);
+    }
+
+    // Artikel aus dem Warenkorb
+    private function cartArticles(): array
+    {
+        $articles = [];
+        foreach (Frontend::getCart()->PositionenArr as $position) {
+            if ((int)$position->nPosTyp === \C_WARENKORBPOS_TYP_ARTIKEL && is_object($position->Artikel)) {
+                $articles[] = $position->Artikel;
+            }
+        }
+
+        return $articles;
+    }
+
+    // ausgefüllte Labels, gleiche Garantie pro Produktname nur 1x
+    private function garanFor(
+        array $articles,
+        AssetIntegrityService $integrity,
+        string $assetDirectory,
+        string $language,
+        bool $withName
+    ): string {
+        if (
+            !$integrity->isValid('garan/garan-label-nested-display.svg')
+            || !$integrity->isValid('garan/garan-label-colour.svg')
+        ) {
+            return '';
+        }
+        $filler = new GaranLabelFiller();
+        $renderer = new HtmlRenderer();
+        $labels = [];
+        foreach ($articles as $article) {
+            $result = (new GaranEligibilityService())->evaluate((new GaranAttributeReader())->read($article));
+            if (!$result->isEligible()) {
+                continue;
+            }
+            $data = $result->data();
+            $name = $withName && is_object($article) ? (string)($article->cName ?? '') : '';
+            $key = serialize([$data, $name]);
+            if (isset($labels[$key])) {
+                continue;
+            }
+            $labels[$key] = $renderer->garanLabel(
+                $language,
+                $filler->dataUri($filler->nested(
+                    (string)file_get_contents($assetDirectory . '/garan/garan-label-nested-display.svg'),
+                    (float)$data['duration']
+                )),
+                $filler->dataUri($filler->full(
+                    (string)file_get_contents($assetDirectory . '/garan/garan-label-colour.svg'),
+                    (float)$data['duration'],
+                    (string)$data['brand'],
+                    (string)$data['model']
+                )),
+                $result,
+                count($labels) + 1,
+                // JTL liefert den Namen schon maskiert
+                html_entity_decode($name, ENT_QUOTES | ENT_HTML5, 'UTF-8')
+            );
+        }
+
+        return implode('', $labels);
     }
 
     // Eintrag ins JTL Systemlog, darf selbst nie was kippen
