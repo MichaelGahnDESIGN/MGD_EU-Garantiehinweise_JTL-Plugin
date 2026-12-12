@@ -7,6 +7,7 @@
 - Nur noch ganze oder halbe Jahre. „2,5“ aus der Wawi wird erkannt.
 - Links zu „Your Europe“ beim Gewährleistungshinweis und im GARAN-Fenster.
 - Der Schließen-Knopf im GARAN-Fenster kann kein Formular mehr abschicken.
+- Baukasten 1.23.0, Aufräumarbeiten.
 
 ## [2.5.7] - 2026-12-03
 
