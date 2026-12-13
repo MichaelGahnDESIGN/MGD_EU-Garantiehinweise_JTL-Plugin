@@ -104,6 +104,13 @@ Das Plugin sagt theme.michael-gahn.de kurz Bescheid, dass es in deinem Shop läu
 
 ## GARAN über JTL-Wawi steuern
 
+**Wo steht das Label?** Das stellst du im Plugin im Tab „Einstellungen“ ein:
+
+1. Position auf der Produktseite: unter dem Produktbild (Standard), über oder unter dem Warenkorb-Button, oder nur im Reiter.
+2. Reiter „Herstellergarantie“ nach der Beschreibung: Ja oder Nein.
+
+Findet das Plugin keine Reiter in deinem Template, steht das Label unter dem Produktbild. Vor dem Bestellbutton steht es immer.
+
 Das GARAN-Label wird nur ausgegeben, wenn alle Funktionsattribute gültig sind:
 
 | Funktionsattribut | Erwarteter Wert |

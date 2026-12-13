@@ -59,7 +59,31 @@ final class HtmlRenderer
             '<dialog class="mgd-garan__dialog" id="' . $dialog . '" aria-labelledby="' . $dialog . '-title">' .
             '<header class="mgd-garan__head"><h2 id="' . $dialog . '-title">' . $this->escape($title) . '</h2>' .
             '<button type="button" class="mgd-garan__close" data-mgd-dialog-close aria-label="' . ($english ? 'Close' : 'Schließen') . '">×</button></header>' .
-            '<div class="mgd-garan__label"><img src="' . $this->escape($fullSource) . '" alt="' . $this->escape($alt) . '"></div>' .
+            $this->garanDetails($language, $fullSource, $result) .
+            '</dialog></section>';
+    }
+
+    // gleicher Inhalt wie im Fenster, nur offen im Reiter
+    public function garanPanel(string $language, string $fullSource, GaranEligibilityResult $result, string $productName = ''): string
+    {
+        $head = $productName === '' ? '' : '<p class="mgd-garan__product">' . $this->escape($productName) . '</p>';
+
+        return '<div class="mgd-garan-tab">' . $head . $this->garanDetails($language, $fullSource, $result) . '</div>';
+    }
+
+    private function garanDetails(string $language, string $fullSource, GaranEligibilityResult $result): string
+    {
+        $data = $result->data();
+        $english = $language === 'en';
+        $years = GaranLabelFiller::formatYears((float)$data['duration']) . ($english ? ' years' : ' Jahre');
+        $brand = (string)$data['brand'];
+        $model = (string)$data['model'];
+        $alt = 'GARAN: ' . $years . ', ' . $brand . ', ' . $model;
+
+        // leere Quelle = dialog.js holt die Grafik aus dem Fenster
+        $src = $fullSource === '' ? 'data-mgd-copy="mgd-garan-dialog-1"' : 'src="' . $this->escape($fullSource) . '"';
+
+        return '<div class="mgd-garan__label"><img ' . $src . ' alt="' . $this->escape($alt) . '"></div>' .
             '<dl class="mgd-garan__facts"><div class="mgd-garan__fact mgd-garan__fact--main"><dt>' . ($english ? 'Duration' : 'Dauer') . '</dt><dd>' . $this->escape($years) . '</dd></div>' .
             '<div class="mgd-garan__fact"><dt>' . ($english ? 'Brand' : 'Marke') . '</dt><dd>' . $this->escape($brand) . '</dd></div>' .
             '<div class="mgd-garan__fact"><dt>' . ($english ? 'Model' : 'Modell') . '</dt><dd>' . $this->escape($model) . '</dd></div></dl>' .
@@ -69,7 +93,7 @@ final class HtmlRenderer
             '<footer class="mgd-garan__actions"><a class="btn btn-primary" href="' . $this->escape((string)$data['terms_url']) . '" target="_blank" rel="noopener noreferrer">' .
             ($english ? 'Read guarantee terms' : 'Garantiebedingungen lesen') . '</a>' .
             '<a class="mgd-garan__europa" href="https://europa.eu/youreurope/commercial-guarantee-durability/index.htm" target="_blank" rel="noopener noreferrer">' .
-            ($english ? 'What the GARAN label means' : 'Was das GARAN-Label bedeutet') . '</a></footer></dialog></section>';
+            ($english ? 'What the GARAN label means' : 'Was das GARAN-Label bedeutet') . '</a></footer>';
     }
 
     private function escape(string $value): string

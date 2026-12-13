@@ -13,7 +13,9 @@ assert($xml !== false);
 assert((string)$xml->PluginID === 'MGD_EU_Garantiehinweise');
 assert((string)$xml->MinShopVersion === '5.5.0');
 assert(preg_match('/^\d+\.\d+\.\d+$/', (string)$xml->Version) === 1); // Version nicht fest, sonst veraltet der Test
-assert(!isset($xml->Install->Adminmenu->Settingslink));
+// Einstellungen für die GARAN Position
+assert((string)$xml->Install->Adminmenu->Settingslink->Setting[0]->ValueName === 'mgd_garan_position');
+assert((string)$xml->Install->Adminmenu->Settingslink->Setting[1]->ValueName === 'mgd_garan_reiter');
 assert((string)$xml->Author === 'Michael Gahn DESIGN');
 assert((string)$xml->URL === 'https://Michael-Gahn.de');
 assert(!isset($xml->Install->CSS));

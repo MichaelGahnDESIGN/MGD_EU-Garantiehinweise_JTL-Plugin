@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.7.0] - 2026-12-13
+
+- Neu im Tab „Einstellungen“: Position des GARAN-Labels wählen (unter dem Produktbild, über oder unter dem Warenkorb-Button, nur im Reiter).
+- Neuer Reiter „Herstellergarantie“ nach der Beschreibung, abschaltbar. Vor dem Bestellbutton steht das Label weiterhin immer.
+
 ## [2.6.4] - 2026-12-13
 
 - Neuer Baukasten 1.25.0: Wenn der Lizenzserver mal nicht erreichbar ist, bleibt Pro jetzt 7 Tage lang an (vorher 2 Tage). Danach läuft das Plugin mit den Free-Funktionen weiter.

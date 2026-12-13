@@ -1,6 +1,14 @@
 (function () {
     'use strict';
 
+    // Grafik im Reiter aus dem GARAN Fenster kopieren
+    document.querySelectorAll('img[data-mgd-copy]').forEach(function (img) {
+        var quelle = document.querySelector('#' + img.getAttribute('data-mgd-copy') + ' .mgd-garan__label img');
+        if (quelle) {
+            img.src = quelle.getAttribute('src');
+        }
+    });
+
     document.addEventListener('click', function (event) {
         // X Button
         var close = event.target.closest('[data-mgd-dialog-close]');

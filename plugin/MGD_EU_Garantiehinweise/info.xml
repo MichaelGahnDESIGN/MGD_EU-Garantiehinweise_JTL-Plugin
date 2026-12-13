@@ -8,7 +8,7 @@
     <XMLVersion>100</XMLVersion>
     <MinShopVersion>5.5.0</MinShopVersion>
     <CreateDate>2026-08-12</CreateDate>
-    <Version>2.6.4</Version>
+    <Version>2.7.0</Version>
     <Install>
         <Portlets>
             <Portlet>
@@ -25,6 +25,29 @@
             <Customlink sort="4"><Name>GARAN-Prüfung</Name><Filename>garan-pruefung.php</Filename></Customlink>
             <Customlink sort="5"><Name>Systemstatus</Name><Filename>systemstatus.php</Filename></Customlink>
             <Customlink sort="6"><Name>Weitere Plugins</Name><Filename>weitere-plugins.php</Filename></Customlink>
+            <Settingslink sort="7">
+                <Name>Einstellungen</Name>
+                <Setting type="selectbox" initialValue="galerie" sort="1" conf="Y">
+                    <Name>Position des GARAN-Labels</Name>
+                    <Description>Wo das Label auf der Produktseite steht. Vor dem Bestellbutton steht es immer.</Description>
+                    <ValueName>mgd_garan_position</ValueName>
+                    <SelectboxOptions>
+                        <Option value="galerie" sort="1">Unter dem Produktbild</Option>
+                        <Option value="ueber_warenkorb" sort="2">Über dem Warenkorb-Button</Option>
+                        <Option value="unter_warenkorb" sort="3">Unter dem Warenkorb-Button</Option>
+                        <Option value="aus" sort="4">Nur im Reiter (weniger sichtbar)</Option>
+                    </SelectboxOptions>
+                </Setting>
+                <Setting type="selectbox" initialValue="Y" sort="2" conf="Y">
+                    <Name>Eigener Reiter Herstellergarantie</Name>
+                    <Description>Zusätzlicher Reiter nach der Beschreibung. Braucht ein Template mit Reitern (z. B. NOVA).</Description>
+                    <ValueName>mgd_garan_reiter</ValueName>
+                    <SelectboxOptions>
+                        <Option value="Y" sort="1">Ja</Option>
+                        <Option value="N" sort="2">Nein</Option>
+                    </SelectboxOptions>
+                </Setting>
+            </Settingslink>
         </Adminmenu>
         <FlushTags>CACHING_GROUP_OPTION, CACHING_GROUP_ARTICLE</FlushTags>
     </Install>

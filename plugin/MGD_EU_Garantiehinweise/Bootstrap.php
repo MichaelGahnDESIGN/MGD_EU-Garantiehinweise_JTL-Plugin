@@ -84,12 +84,21 @@ final class Bootstrap extends Bootstrapper
             $context
         );
         $garan = '';
+        $tab = null;
+        $position = $this->option('mgd_garan_position', 'galerie');
         // Fehler beim GARAN darf den Pflichthinweis nicht mitreissen
         try {
             if ($context === 'product') {
                 $article = $smarty->getTemplateVars('Artikel');
                 if (is_object($article) || is_array($article)) {
-                    $garan = $this->garanFor([$article], $integrity, $assetDirectory, $language, false);
+                    $panel = '';
+                    $garan = $this->garanFor([$article], $integrity, $assetDirectory, $language, false, $panel, $position !== 'aus');
+                    if ($panel !== '' && $this->option('mgd_garan_reiter', 'Y') === 'Y') {
+                        $tab = [
+                            'title' => $language === 'en' ? 'Commercial guarantee' : 'Herstellergarantie',
+                            'panel' => $panel,
+                        ];
+                    }
                 }
             } elseif ($context === 'checkout') {
                 // GARAN auch vor dem Bestellbutton
@@ -98,9 +107,18 @@ final class Bootstrap extends Bootstrapper
         } catch (\Throwable $e) {
             $this->logFailure($e);
             $garan = '';
+            $tab = null;
         }
 
-        (new DocumentPlacementService())->place($document, $notice, $garan);
+        (new DocumentPlacementService())->place($document, $notice, $garan, $position, $tab);
+    }
+
+    // Wert aus den Plugin Einstellungen
+    private function option(string $name, string $default): string
+    {
+        $value = $this->getPlugin()->getConfig()->getValue($name);
+
+        return is_string($value) && $value !== '' ? $value : $default;
     }
 
     // Artikel aus dem Warenkorb
@@ -122,7 +140,9 @@ final class Bootstrap extends Bootstrapper
         AssetIntegrityService $integrity,
         string $assetDirectory,
         string $language,
-        bool $withName
+        bool $withName,
+        string &$panel = '',
+        bool $copyImage = false
     ): string {
         if (
             !$integrity->isValid('garan/garan-label-nested-display.svg')
@@ -144,18 +164,20 @@ final class Bootstrap extends Bootstrapper
             if (isset($labels[$key])) {
                 continue;
             }
+            $fullSource = $filler->dataUri($filler->full(
+                (string)file_get_contents($assetDirectory . '/garan/garan-label-colour.svg'),
+                (float)$data['duration'],
+                (string)$data['brand'],
+                (string)$data['model']
+            ));
+            $panel = $renderer->garanPanel($language, $copyImage ? '' : $fullSource, $result);
             $labels[$key] = $renderer->garanLabel(
                 $language,
                 $filler->dataUri($filler->nested(
                     (string)file_get_contents($assetDirectory . '/garan/garan-label-nested-display.svg'),
                     (float)$data['duration']
                 )),
-                $filler->dataUri($filler->full(
-                    (string)file_get_contents($assetDirectory . '/garan/garan-label-colour.svg'),
-                    (float)$data['duration'],
-                    (string)$data['brand'],
-                    (string)$data['model']
-                )),
+                $fullSource,
                 $result,
                 count($labels) + 1,
                 // JTL liefert den Namen schon maskiert

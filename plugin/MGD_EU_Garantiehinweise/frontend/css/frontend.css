@@ -34,7 +34,11 @@
 .mgd-garan__fact--main dd { font-size:1.6rem; }
 .mgd-garan__hint { margin:0; padding:.5rem 1.25rem 0; font-size:.9rem; color:#444; }
 .mgd-garan__actions { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.25rem; padding:1.25rem; }
-.mgd-garan__dialog a:not(.btn) { color:#0b4f8a; text-decoration:underline; }
-.mgd-garan__dialog a.btn { color:#fff; text-decoration:none; }
+.mgd-garan__dialog a:not(.btn), .mgd-garan-tab a:not(.btn) { color:#0b4f8a; text-decoration:underline; }
+.mgd-garan__dialog a.btn, .mgd-garan-tab a.btn { color:#fff; text-decoration:none; }
+/* Reiter auf der Produktseite - auch immer weiss, wie das Fenster */
+.mgd-garan-tab { max-width:640px; margin:0 auto; overflow:hidden; border:1px solid #e6e6e6; border-radius:12px; background:#fff; color:#1a1a1a; }
+.mgd-garan-tab .mgd-garan__label > img { display:block; width:min(100%,380px); height:auto; margin:0 auto; background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.12); }
+.mgd-garan-tab > .mgd-garan__product { margin:0; padding:1rem 1.25rem; font-weight:600; color:#1a1a1a; }
 @media (max-width:575.98px) { .mgd-garan__facts { grid-template-columns:1fr; } }
 @media (max-width:575.98px) { .mgd-eu-notice { grid-template-columns:1fr; align-items:start; } .mgd-eu-notice__image { max-width:260px; } }
