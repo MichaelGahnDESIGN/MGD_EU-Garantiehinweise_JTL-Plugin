@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.6.3] - 2026-12-13
+
+- Neues Design für MGD Tools: übersichtlicher Lizenz-Bereich mit „Dein Stand“. Baukasten 1.24.0.
+
 ## [2.6.2] - 2026-12-13
 
 - GARAN-Fenster neu gestaltet: Kopfzeile mit Schließen-Knopf, Label auf hellem Feld, Dauer, Marke und Modell als Karten, kurzer Hinweis zu den gesetzlichen Rechten.
