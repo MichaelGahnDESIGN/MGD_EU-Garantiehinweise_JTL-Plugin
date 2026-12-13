@@ -56,15 +56,20 @@ final class HtmlRenderer
             '<button class="mgd-garan__trigger" type="button" data-mgd-dialog-open="' . $dialog . '" aria-controls="' . $dialog . '" aria-expanded="false" aria-haspopup="dialog">' .
             '<img src="' . $this->escape($compactSource) . '" alt="' . $this->escape('GARAN ' . $years) . '"><span><strong id="' . $heading . '">' . $this->escape($title) . '</strong>' .
             $product . '<small>' . $this->escape($years) . '</small></span></button>' .
-            '<dialog class="mgd-garan__dialog" id="' . $dialog . '"><button type="button" class="mgd-garan__close" data-mgd-dialog-close aria-label="' . ($english ? 'Close' : 'Schließen') . '">×</button>' .
-            '<img src="' . $this->escape($fullSource) . '" alt="' . $this->escape($alt) . '"><h2>' . $this->escape($title) . '</h2>' .
-            '<dl><div><dt>' . ($english ? 'Duration' : 'Dauer') . '</dt><dd>' . $this->escape($years) . '</dd></div>' .
-            '<div><dt>' . ($english ? 'Brand' : 'Marke') . '</dt><dd>' . $this->escape($brand) . '</dd></div>' .
-            '<div><dt>' . ($english ? 'Model' : 'Modell') . '</dt><dd>' . $this->escape($model) . '</dd></div></dl>' .
-            '<a class="btn btn-primary" href="' . $this->escape((string)$data['terms_url']) . '" target="_blank" rel="noopener noreferrer">' .
-            ($english ? 'Read guarantee terms' : 'Garantiebedingungen lesen') . '</a> ' .
+            '<dialog class="mgd-garan__dialog" id="' . $dialog . '" aria-labelledby="' . $dialog . '-title">' .
+            '<header class="mgd-garan__head"><h2 id="' . $dialog . '-title">' . $this->escape($title) . '</h2>' .
+            '<button type="button" class="mgd-garan__close" data-mgd-dialog-close aria-label="' . ($english ? 'Close' : 'Schließen') . '">×</button></header>' .
+            '<div class="mgd-garan__label"><img src="' . $this->escape($fullSource) . '" alt="' . $this->escape($alt) . '"></div>' .
+            '<dl class="mgd-garan__facts"><div class="mgd-garan__fact mgd-garan__fact--main"><dt>' . ($english ? 'Duration' : 'Dauer') . '</dt><dd>' . $this->escape($years) . '</dd></div>' .
+            '<div class="mgd-garan__fact"><dt>' . ($english ? 'Brand' : 'Marke') . '</dt><dd>' . $this->escape($brand) . '</dd></div>' .
+            '<div class="mgd-garan__fact"><dt>' . ($english ? 'Model' : 'Modell') . '</dt><dd>' . $this->escape($model) . '</dd></div></dl>' .
+            '<p class="mgd-garan__hint">' . ($english
+                ? 'The producer guarantees that this product stays durable for the stated time. Your legal rights stay unchanged.'
+                : 'Der Hersteller garantiert, dass das Produkt für diese Zeit haltbar bleibt. Ihre gesetzlichen Rechte bleiben davon unberührt.') . '</p>' .
+            '<footer class="mgd-garan__actions"><a class="btn btn-primary" href="' . $this->escape((string)$data['terms_url']) . '" target="_blank" rel="noopener noreferrer">' .
+            ($english ? 'Read guarantee terms' : 'Garantiebedingungen lesen') . '</a>' .
             '<a class="mgd-garan__europa" href="https://europa.eu/youreurope/commercial-guarantee-durability/index.htm" target="_blank" rel="noopener noreferrer">' .
-            ($english ? 'What the GARAN label means' : 'Was das GARAN-Label bedeutet') . '</a></dialog></section>';
+            ($english ? 'What the GARAN label means' : 'Was das GARAN-Label bedeutet') . '</a></footer></dialog></section>';
     }
 
     private function escape(string $value): string

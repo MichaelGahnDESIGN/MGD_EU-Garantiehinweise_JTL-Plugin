@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.6.2] - 2026-12-13
+
+- GARAN-Fenster neu gestaltet: Kopfzeile mit Schließen-Knopf, Label auf hellem Feld, Dauer, Marke und Modell als Karten, kurzer Hinweis zu den gesetzlichen Rechten.
+- Schrift im Fenster ist in Hell und Dunkel gut lesbar (weißer Grund, dunkle Schrift).
+
 ## [2.6.1] - 2026-12-13
 
 - Fehler behoben: Im Dark Mode war im GARAN-Fenster die Überschrift kaum lesbar und der Link rosa auf Weiß. Jetzt ist die Schrift in Hell und Dunkel gut lesbar.
