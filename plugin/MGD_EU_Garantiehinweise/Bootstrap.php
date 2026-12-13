@@ -65,10 +65,12 @@ final class Bootstrap extends Bootstrapper
 
         $language = (new LanguageService('de'))->resolve(Shop::getLanguageCode());
         $baseUrl = $this->getPlugin()->getPaths()->getBaseURL();
+        // Version dran, sonst hängt nach dem Update die alte Datei im Browser
+        $stand = '?v=' . rawurlencode((string)$this->getPlugin()->getMeta()->getVersion());
         (new AssetPlacementService())->place(
             $document,
-            $baseUrl . 'frontend/css/frontend.css',
-            $baseUrl . 'frontend/js/dialog.js'
+            $baseUrl . 'frontend/css/frontend.css' . $stand,
+            $baseUrl . 'frontend/js/dialog.js' . $stand
         );
 
         $assetDirectory = __DIR__ . '/assets/eu';
