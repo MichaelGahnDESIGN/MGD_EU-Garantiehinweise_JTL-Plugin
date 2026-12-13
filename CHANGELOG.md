@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.6.1] - 2026-12-13
+
+- Fehler behoben: Im Dark Mode war im GARAN-Fenster die Überschrift kaum lesbar und der Link rosa auf Weiß. Jetzt ist die Schrift in Hell und Dunkel gut lesbar.
+- Der Gewährleistungshinweis hat ebenfalls feste, gut lesbare Farben für Text und Links.
+
 ## [2.6.0] - 2026-12-11
 
 - GARAN-Label: Jahre, Marke und Modell stehen jetzt in der Grafik (vorher „XX“ und Platzhalter). Schrift in diesen Feldern: Arial.
