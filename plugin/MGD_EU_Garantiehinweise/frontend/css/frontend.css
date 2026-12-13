@@ -1,5 +1,7 @@
 /* Hinweistafel, darf grün bleiben */
 .mgd-eu-notice { display:grid; grid-template-columns:minmax(150px,220px) 1fr; align-items:center; gap:1rem; margin:1rem 0; padding:1rem; border:1px solid #d9e2dc; border-left:4px solid #236b3a; border-radius:0 6px 6px 0; background:#f7faf8; color:#1a1a1a; }
+.mgd-eu-notice p, .mgd-eu-notice strong { color:#1a1a1a; }
+.mgd-eu-notice a { color:#0b4f8a; text-decoration:underline; }
 .mgd-eu-notice__image { display:block; width:100%; height:auto; }
 .mgd-eu-notice__copy p { margin:.25rem 0 0; font-size:.9rem; }
 .mgd-garan { margin:1rem 0; }
@@ -10,6 +12,11 @@
 .mgd-garan__trigger small.mgd-garan__product { color:#1a1a1a; }
 .mgd-garan__europa { display:inline-block; padding:.5rem 0; }
 .mgd-garan__dialog { width:min(92vw,620px); padding:1.5rem; border:0; border-radius:6px; background:#fff; color:#1a1a1a; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+/* Dark Mode vom Theme überschreibt Überschrift + Links > hier fest dunkel auf weiss */
+.mgd-garan__dialog h1, .mgd-garan__dialog h2, .mgd-garan__dialog h3, .mgd-garan__dialog p, .mgd-garan__dialog dl, .mgd-garan__dialog dt, .mgd-garan__dialog dd { color:#1a1a1a; }
+.mgd-garan__dialog a:not(.btn):not(.mgd-garan__button) { color:#0b4f8a; text-decoration:underline; }
+.mgd-garan__dialog a.btn, .mgd-garan__dialog a.mgd-garan__button { color:#fff; text-decoration:none; }
+.mgd-garan__trigger, .mgd-garan__trigger strong, .mgd-garan__trigger span { color:#1a1a1a; }
 .mgd-garan__dialog::backdrop { background:rgba(0,0,0,.68); }
 .mgd-garan__dialog > img { display:block; width:min(100%,360px); height:auto; margin:0 auto 1rem; }
 .mgd-garan__dialog dl div { display:grid; grid-template-columns:8rem 1fr; gap:1rem; padding:.5rem 0; border-bottom:1px solid #e6e6e6; }
