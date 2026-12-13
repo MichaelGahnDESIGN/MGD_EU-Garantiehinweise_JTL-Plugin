@@ -3,6 +3,12 @@ name: JTL-Release veröffentlichen
 on:
   push:
     tags: ['v*']
+  # vorhandenes Release nachprüfen
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Vorhandener Tag, z. B. v2.6.4'
+        required: true
 
 permissions:
   contents: read
@@ -10,18 +16,22 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: '8.1'
       - name: Tag, Syntax, Tests und Paket prüfen
         shell: bash
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          test "$GITHUB_REF_NAME" = "v$version"
+          version="${TAG#v}"
+          test "$TAG" = "v$version"
           test "$(php -r 'echo (string)simplexml_load_file("plugin/MGD_EU_Garantiehinweise/info.xml")->Version;')" = "$version"
           find plugin -name '*.php' -print0 | xargs -0 -n1 php -l
           php -d zend.assertions=1 -d assert.exception=1 tests/run.php
@@ -31,14 +41,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          version="${GITHUB_REF_NAME#v}"
+          version="${TAG#v}"
           package="MGD_EU-Garantiehinweise_JTL-Plugin-$version.zip"
-          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             # Ein vorher geprüfter Entwurf bleibt unverändert. Zeitstempel im ZIP
             # können abweichen, Dateipfade und Inhalte müssen gleich sein.
             mkdir -p "$RUNNER_TEMP/mgd-existing"
-            gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
-              --pattern "$package" --pattern "$package.sha256" --dir "$RUNNER_TEMP/mgd-existing"
+            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --pattern "$package" --dir "$RUNNER_TEMP/mgd-existing"
+            # Prüfsumme nachreichen, wenn sie beim Hand-Release fehlte
+            if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -qx "$package.sha256"; then
+              gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$package.sha256" --dir "$RUNNER_TEMP/mgd-existing"
+            else
+              (cd "$RUNNER_TEMP/mgd-existing" && sha256sum "$package" > "$package.sha256")
+              gh release upload "$TAG" "$RUNNER_TEMP/mgd-existing/$package.sha256" --repo "$GITHUB_REPOSITORY"
+            fi
             existing="$RUNNER_TEMP/mgd-existing/$package"
             diff -u <(unzip -Z1 "dist/$package" | sort) <(unzip -Z1 "$existing" | sort)
             while IFS= read -r entry; do
@@ -51,6 +68,6 @@ jobs:
             (cd dist && sha256sum -c "$package.sha256")
             (cd "$RUNNER_TEMP/mgd-existing" && sha256sum -c "$package.sha256")
           else
-            gh release create "$GITHUB_REF_NAME" "dist/$package" "dist/$package.sha256" \
-              --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+            gh release create "$TAG" "dist/$package" "dist/$package.sha256" \
+              --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes --verify-tag
           fi
