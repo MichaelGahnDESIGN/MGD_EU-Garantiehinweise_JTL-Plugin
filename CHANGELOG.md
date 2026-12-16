@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.7.1] - 2026-12-16
+
+- Neu: Einmal am Tag wird geprüft, ob die Dateien des Plugins noch dem Original entsprechen. Weicht etwas ab, bekommst du einen Hinweis im Admin und eine E-Mail. Es wird nichts abgeschaltet. Baukasten 1.32.0.
+
 ## [2.7.0] - 2026-12-13
 
 - Neu im Tab „Einstellungen“: Position des GARAN-Labels wählen (unter dem Produktbild, über oder unter dem Warenkorb-Button, nur im Reiter).

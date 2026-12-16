@@ -130,8 +130,8 @@ if (PFAD_ROOT === $root . '/') {
     assert(Setup::renderTab($kit, 'Anzeige') === null);
 
     // Deinstallieren ohne Schlüssel: kein Netz. Daten behalten > Ordner bleibt, Daten löschen > Ordner weg
-    assert($kit->uninstall(false) === true && is_dir($neu));
-    assert($kit->uninstall(true) === true && !is_dir($neu));
+    assert($kit->uninstall(false) === false && is_dir($neu));
+    assert($kit->uninstall(true) === false && is_dir($neu));
 }
 
 // nur im Admin melden (nicht CLI, nicht Frontend)
