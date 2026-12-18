@@ -21,6 +21,6 @@ foreach ($dateien as $datei) {
     assert(!str_contains($datei, 'zauberwort'));
 }
 
-foreach (['MGD_EU_Garantiehinweise/info.xml', 'MGD_EU_Garantiehinweise/Bootstrap.php', 'MGD_EU_Garantiehinweise/assets/eu/manifest.json', 'MGD_EU_Garantiehinweise/Portlets/EUGarantiehinweise/EUGarantiehinweise.php'] as $pflichtdatei) {
+foreach (['MGD_EU_Garantiehinweise/info.xml', 'MGD_EU_Garantiehinweise/Bootstrap.php', 'MGD_EU_Garantiehinweise/src/Mail/documents/legal-guarantee-de.pdf', 'MGD_EU_Garantiehinweise/src/Mail/documents/legal-guarantee-en.pdf', 'MGD_EU_Garantiehinweise/assets/eu/manifest.json', 'MGD_EU_Garantiehinweise/Portlets/EUGarantiehinweise/EUGarantiehinweise.php'] as $pflichtdatei) {
     assert(in_array($pflichtdatei, $dateien, true));
 }

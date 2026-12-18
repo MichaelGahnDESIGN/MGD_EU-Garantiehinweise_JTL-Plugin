@@ -18,6 +18,9 @@ use Plugin\MGD_EU_Garantiehinweise\Garan\GaranLabelFiller;
 use Plugin\MGD_EU_Garantiehinweise\Kit\Platform\Jtl\JtlKit;
 use Plugin\MGD_EU_Garantiehinweise\Kit\Platform\Jtl\Setup;
 use Plugin\MGD_EU_Garantiehinweise\Language\LanguageService;
+use Plugin\MGD_EU_Garantiehinweise\Mail\OrderConfirmationNotice;
+use JTL\Mail\Mail\MailInterface;
+use PHPMailer\PHPMailer\PHPMailer;
 
 /**
  * Zentraler Einstiegspunkt des Plugins.
@@ -38,6 +41,26 @@ final class Bootstrap extends Bootstrapper
         if (Setup::isBackend()) {
             $this->kit()?->ping();
         }
+
+        $dispatcher->hookInto(\HOOK_MAILER_PRE_SEND, function (array $args): void {
+            if ($this->option('mgd_order_confirmation_pdf', 'N') !== 'Y') {
+                return;
+            }
+            $mail = $args['mail'] ?? null;
+            $phpmailer = $args['phpmailer'] ?? null;
+            if (!$mail instanceof MailInterface || !$phpmailer instanceof PHPMailer) {
+                return;
+            }
+            try {
+                (new OrderConfirmationNotice())->attach(
+                    $phpmailer,
+                    $mail->getTemplate()?->getID() ?? '',
+                    $mail->getLanguage()->getIso()
+                );
+            } catch (\Throwable $e) {
+                $this->logFailure($e);
+            }
+        });
 
         // Sicherheitsnetz: Fehler im Hinweis darf nie die Shopseite kippen (500er in 2.5.4)
         $dispatcher->hookInto(\HOOK_SMARTY_OUTPUTFILTER, function (array $args): void {

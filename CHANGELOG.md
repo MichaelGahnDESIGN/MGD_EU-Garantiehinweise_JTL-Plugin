@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.8.0] - 2026-12-18
+
+- Die Bestellbestätigung kann den offiziellen farbigen EU-Gewährleistungshinweis als PDF in Deutsch oder Englisch enthalten. Der Hinweis erscheint im Mailtext. Die Option ist standardmäßig aus.
+
 ## [2.7.1] - 2026-12-16
 
 - Neu: Einmal am Tag wird geprüft, ob die Dateien des Plugins noch dem Original entsprechen. Weicht etwas ab, bekommst du einen Hinweis im Admin und eine E-Mail. Es wird nichts abgeschaltet. Baukasten 1.32.0.

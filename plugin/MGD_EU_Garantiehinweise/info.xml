@@ -8,7 +8,7 @@
     <XMLVersion>100</XMLVersion>
     <MinShopVersion>5.5.0</MinShopVersion>
     <CreateDate>2026-08-12</CreateDate>
-    <Version>2.7.1</Version>
+    <Version>2.8.0</Version>
     <Install>
         <Portlets>
             <Portlet>
@@ -45,6 +45,15 @@
                     <SelectboxOptions>
                         <Option value="Y" sort="1">Ja</Option>
                         <Option value="N" sort="2">Nein</Option>
+                    </SelectboxOptions>
+                </Setting>
+                <Setting type="selectbox" initialValue="N" sort="3" conf="Y">
+                    <Name>EU-PDF an Bestellbestätigung anhängen</Name>
+                    <Description>Hängt die offizielle PDF-Grafik in der Sprache der Bestellmail an. Andere E-Mails werden nicht ergänzt.</Description>
+                    <ValueName>mgd_order_confirmation_pdf</ValueName>
+                    <SelectboxOptions>
+                        <Option value="N" sort="1">Nein</Option>
+                        <Option value="Y" sort="2">Ja</Option>
                     </SelectboxOptions>
                 </Setting>
             </Settingslink>

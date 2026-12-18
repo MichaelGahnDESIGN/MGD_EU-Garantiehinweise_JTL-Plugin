@@ -1,0 +1,22 @@
+{
+  "publisher": "European Commission / European Union",
+  "copyright": "© European Union, 2026",
+  "sourcePage": "https://commission.europa.eu/publications/practical-guidelines-and-high-resolution-vector-files-eu-notice-and-label-product-guarantees_en",
+  "sourceArchive": "https://commission.europa.eu/document/download/29acbfc0-a26e-4c21-85af-8bc2b167103e_en?filename=Harmonised+notice+in+24+languages+colour+and+black+and+white_0.zip",
+  "legalNotice": "https://commission.europa.eu/legal-notice_en",
+  "changes": "Only the original colour page (page 1) is included in each PDF. Artwork is unchanged. The black-and-white page for physical shops is omitted.",
+  "files": {
+    "legal-guarantee-de.pdf": {
+      "originalName": "Legal guarantee_notice DEN.pdf",
+      "sha256": "58b7deeba20fd5dcb63d20c878dc09908cc53e51a76cc478b758e9b1a35e340b",
+      "sourcePageNumber": 1,
+      "originalSha256": "1aa13d2557aff2d107fce73c3c0f5ba6ebeb0cbc86e4fe2f7311a6a1d3be1182"
+    },
+    "legal-guarantee-en.pdf": {
+      "originalName": "Legal guarantee_notice ENN.pdf",
+      "sha256": "0187d84d58875054ecf398f7262ac66a61bbbcd78754d8f2581ecad2987bd536",
+      "sourcePageNumber": 1,
+      "originalSha256": "620b88ee6f916ca6925d6381c60848429575e32977b55d8ce56e37936dfa73be"
+    }
+  }
+}

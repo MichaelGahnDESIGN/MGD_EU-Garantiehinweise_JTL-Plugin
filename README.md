@@ -126,7 +126,7 @@ Das Label erscheint auf der Produktseite und in der Bestellübersicht direkt vor
 Gut zu wissen:
 
 - Der EU-Leitfaden nennt für diese Felder die Schrift **Inter**. Das Plugin verwendet **Arial**.
-- Das Label steht noch **nicht** in der Bestellbestätigung per E-Mail.
+- Die Bestellbestätigung kann den farbigen EU-Gewährleistungshinweis als PDF enthalten. Aktiviere dazu im Plugin unter **Einstellungen** den Schalter **EU-PDF an Bestellbestätigung anhängen**. Deutsch und Englisch folgen der Mailsprache. Für andere Sprachen wird die deutsche Fassung verwendet. Der Schalter ist standardmäßig aus. Eine bereits von JTL erzeugte EU-Gewährleistungsbeilage erhält keine zweite Kopie.
 
 Fehlerhafte oder unvollständige Daten führen bewusst dazu, dass kein GARAN-Label erscheint. Zugangsdaten in URLs werden abgewiesen.
 
