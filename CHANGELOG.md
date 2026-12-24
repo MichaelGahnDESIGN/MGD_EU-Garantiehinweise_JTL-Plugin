@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.8.1] - 2026-12-24
+
+- Baukasten 1.33.0: Die freiwillige Integritätsmeldung sendet nur noch einen Gesamt-Wert der Programmdateien (keine Dateinamen). Neu: Hinweise zu Lizenz und Diensten (siehe LICENSE und README). Dein Plugin läuft wie bisher ohne Konto weiter.
+
 ## [2.8.0] - 2026-12-18
 
 - Die Bestellbestätigung kann den offiziellen farbigen EU-Gewährleistungshinweis als PDF in Deutsch oder Englisch enthalten. Der Hinweis erscheint im Mailtext. Die Option ist standardmäßig aus.
