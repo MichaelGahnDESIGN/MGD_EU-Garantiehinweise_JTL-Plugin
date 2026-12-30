@@ -22,7 +22,7 @@ assert(Config::REPO === 'MGD_EU-Garantiehinweise_JTL-Plugin');
 // Kurztext wörtlich in info.xml
 $xml = simplexml_load_file($plugin . '/info.xml');
 assert($xml !== false);
-$kurz = 'Meldet sich höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID). Abschaltbar in den Einstellungen.';
+$kurz = 'Automatische Updates sind ab Werk aus. Nur wenn du sie einschaltest, meldet sich das Plugin höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID).';
 assert(str_contains((string) $xml->Description, $kurz));
 
 // Tabs: Übersicht + Weitere Plugins da, Dateien vorhanden
@@ -117,7 +117,7 @@ if (PFAD_ROOT === $root . '/') {
     assert(json_decode((string) file_get_contents($neu . '/state.json'), true) === ['enabled' => true]);
     assert(is_file($neu . '/.htaccess') && !is_file($alt . '/install.json') && is_file($alt . '/install.json.migrated') && is_file($alt . '/state.json.migrated'));
     $ic = $kit->installClient();
-    assert($ic !== null && $ic->isEnabled() === false && $ic->status() === 'Meldung ist ausgeschaltet.');
+    assert($ic !== null && $ic->isEnabled() === false && str_starts_with($ic->status(), 'Automatische Updates sind aus.'));
 
     // updated($old, $new): die neue Version gewinnt
     assert(KitBridge::kit($fake, '2.1.1')?->version === '2.1.1');

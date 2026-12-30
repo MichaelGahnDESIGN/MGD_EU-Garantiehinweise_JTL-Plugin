@@ -25,7 +25,7 @@ Shop-unabhängiges Open-Source-Plugin für den allgemeinen EU-Gewährleistungshi
 - Deutsch und Englisch mit deutschem Fallback.
 - Redaktionelles OPC-Portlet für frei platzierbare Zusatzinformationen.
 - Keine Cookies und kein Tracking im Shop. Die Update-Prüfung läuft nur, wenn du sie im Reiter **Übersicht** einschaltest oder selbst startest.
-- Meldet sich höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID). Abschaltbar in den Einstellungen.
+- Automatische Updates sind ab Werk aus. Nur wenn du sie einschaltest, meldet sich das Plugin höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID).
 
 ## Kurz erklärt (für Einsteiger)
 
@@ -59,12 +59,12 @@ Hier steht alles auf einer Seite:
 - **Info:** Name und Version des Plugins.
 - **Updates:** Hier suchst du nach einer neuen Version (siehe unten).
 - **Weitere Plugins:** Eine kleine Liste mit anderen Plugins von Michael Gahn DESIGN.
-- **Installation melden:** Der Schalter für die Meldung (siehe unten).
+- **Automatische Updates:** Der Schalter für die Meldung (siehe unten).
 
 ### Updates, Schritt für Schritt
 
 1. Im JTL-Backend das Plugin öffnen und den Reiter **Übersicht** wählen.
-2. Haken bei **Update-Prüfung einschalten** setzen und speichern. Ohne diesen Haken wird nie nach Updates gesucht.
+2. Haken bei **Automatische Updates** setzen und speichern. Ohne diesen Haken wird nie nach Updates gesucht.
 3. Oder auf **Jetzt nach Updates suchen** klicken. Der Klick gilt nur für diese eine Prüfung.
 4. Gibt es eine neue Version, erscheint sie mit Kurzinfo. Dann Haken setzen und **Paket herunterladen und prüfen** klicken.
 5. Das Plugin prüft Prüfsumme und Inhalt des Pakets. Es wird nichts ausgepackt und nichts installiert.
@@ -78,7 +78,7 @@ Wichtig zu wissen:
 - Nur angemeldete Backend-Benutzer mit dem Recht **Plugins verwalten** sehen etwas. Alle Aktionen laufen mit dem JTL-Sicherheits-Token.
 - Vor einem Update im echten Shop: erst Backup von Datenbank und Dateien machen. Das alte ZIP aufheben, damit du zurück kannst.
 - Der Update-Kanal arbeitet im einfachen Modus: Eine kleine Textdatei auf theme.michael-gahn.de (`plugin-updates/mgd-eu-garantiehinweise.json`) nennt Version und SHA-256-Prüfsumme, das ZIP kommt von GitHub, die Prüfsumme wird beim Download nachgerechnet. Das ist eine Prüfsumme, keine Signatur.
-- Ein Hinweis „Bitte aktualisieren“ erscheint nur, wenn die Update-Prüfung oder **Installation melden** eingeschaltet ist.
+- Ein Hinweis „Bitte aktualisieren“ erscheint nur, wenn die Update-Prüfung oder **Automatische Updates** eingeschaltet ist.
 
 ### Reiter **Weitere Plugins**
 
@@ -91,14 +91,14 @@ Wichtig zu wissen:
 
 Du musst nichts tun. Beim ersten Öffnen holt das Plugin die alten Daten (Schalter und Update-Zustand) aus `templates_c/mgd-update/eu-garantiehinweise` in den neuen Ordner. Die alten Dateien bekommen die Endung `.migrated` und werden nicht gelöscht. Deine Einstellungen und deine Installations-ID bleiben so erhalten.
 
-## Installation melden (ab Version 1.5.0)
+## Automatische Updates
 
 Das Plugin sagt theme.michael-gahn.de kurz Bescheid, dass es in deinem Shop läuft.
 
 - **Wann?** Beim Installieren, Aktivieren und Updaten. Danach höchstens einmal am Tag, nur im Backend-Bereich und bei Hintergrundläufen des Shops (zum Beispiel Wawi-Abgleich). Besucher im Shop lösen nie etwas aus.
 - **Was wird gesendet?** Nur Plugin-Name, Version, Shopsystem, die Domain deines Shops und eine zufällige Installations-ID. Keine Kunden, keine Bestellungen, keine E-Mail.
 - **Wozu?** So sieht Michael Gahn DESIGN, wie viele Shops das Plugin nutzen, und kann Updates bereitstellen.
-- **Abschalten:** Im Plugin den Reiter **Übersicht** öffnen. Den Haken bei **Installation bei Michael Gahn DESIGN melden** entfernen und **Speichern** klicken. Danach wird nichts mehr gesendet und dein Eintrag auf der Plattform gelöscht.
+- **Abschalten:** Im Plugin den Reiter **Übersicht** öffnen. Den Haken bei **Automatische Updates** entfernen und **Speichern** klicken. Danach wird nichts mehr gesendet und dein Eintrag auf der Plattform gelöscht.
 - **Deinstallieren:** Auch beim Deinstallieren des Plugins wird dein Eintrag auf der Plattform gelöscht. Wählst du dabei „Daten löschen“, verschwindet auch der Datenordner.
 - Das Plugin funktioniert immer genauso weiter, auch wenn die Meldung aus ist oder die Plattform nicht erreichbar ist.
 
