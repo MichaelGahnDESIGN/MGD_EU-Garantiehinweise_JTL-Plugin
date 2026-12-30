@@ -21,6 +21,8 @@ fi
 
 mkdir -p "${BUILD_DIR}" "${DIST_DIR}"
 cp -R "${ROOT_DIR}/plugin/${PLUGIN_ID}" "${BUILD_DIR}/${PLUGIN_ID}"
+# Lizenz gehört ins Paket (GPL verlangt das, der Baukasten liest sie dort)
+cp "${ROOT_DIR}/LICENSE" "${BUILD_DIR}/${PLUGIN_ID}/LICENSE"
 find "${BUILD_DIR}" -name '.DS_Store' -delete
 # Rechte fuers ZIP vereinheitlichen, sonst 403 bei Icons/Bildern (Befund Share)
 find "${BUILD_DIR}" -type d -exec chmod 755 {} +
